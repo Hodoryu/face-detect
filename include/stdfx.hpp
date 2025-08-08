@@ -1,0 +1,22 @@
+#ifndef MXST_STD_HPP
+#define MXST_STD_HPP
+#include <stdio.h>
+#include <stdlib.h>
+#define __STDC_FORMAT_MACROS
+#include <inttypes.h>
+#include <stdint.h>
+#include <vector>
+#include <list>
+#include <map>
+#include <unordered_map>
+#include <mutex>
+#include <thread>
+#include <unistd.h>
+#include <string>
+#include <functional>
+#include <algorithm>
+#include <queue>
+#include <atomic>
+#include <condition_variable>
+#include <future>
+#endif

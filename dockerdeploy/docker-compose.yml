@@ -1,0 +1,32 @@
+version: "2.1"
+services:
+  facedetect01:
+    image: metax_wenzhoupolic_facedetect_x86-ubuntu:20231215
+    build: 
+        context: ../../..
+        labels:
+            com.example.description: "metax poc app for wenzhou ga facedetect"
+            com.example.department: "metax"
+            com.example.label-with-empty-value: "MXMACA-1.3.0/20231027-694"
+        dockerfile: ./release/dockerfiles/onnxruntime-macavx/Dockerfile.ubuntu18.04-amd64
+        args:
+           - PMSRC=http://mirrors.tuna.tsinghua.edu.cn
+           - PIPSRC=--index-url http://pypi.tuna.tsinghua.edu.cn/simple --trusted-host pypi.tuna.tsinghua.edu.cn
+    container_name: docker-facedetect01
+    volumes:
+      - /usr/local/lib/x86_64-linux-gnu:/usr/local/lib/x86_64-linux-gnu
+    network_mode: "host"
+    devices:
+        - "/dev/mxcd"
+        - "/dev/dri/card1"
+        - "/dev/dri/renderD128"
+    group_add:
+        - video
+    command: /bin/bash -c "cd /opt/mxn100/facedetect && ./run.sh && tail -f /dev/null"
+    restart: "unless-stopped"
+    working_dir: /opt/mxn100/facedetect
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '5'

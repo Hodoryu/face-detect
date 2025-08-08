@@ -1,0 +1,14 @@
+{
+    "port":8889,
+    "deviceid":0,
+    "keepalive_maxcount":1000,
+    "keepalive_intertime":50,
+    "models":[
+        {
+            "modelname":"image_qulity",
+            "input_width":640,
+            "input_height":640,
+            "modelpath":"./models/FaceDetector_320_int8_preprocess.onnx"
+        }
+    ]
+}
